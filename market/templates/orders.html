@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+My Orders | Farm Marketplace
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<h1 class="fw-bold mb-4">
+    📦 My Orders
+</h1>
+
+
+
+
+{% if orders %}
+
+
+<div class="row">
+
+
+{% for order in orders %}
+
+
+<div class="col-md-6 mb-4">
+
+
+<div class="card shadow h-100">
+
+
+
+<div class="card-body">
+
+
+
+<div class="d-flex justify-content-between">
+
+
+<h4>
+{{ order.product.name }}
+</h4>
+
+
+{% if order.status == "Paid" %}
+
+<span class="badge bg-success">
+Paid
+</span>
+
+{% else %}
+
+<span class="badge bg-warning text-dark">
+{{ order.status }}
+</span>
+
+{% endif %}
+
+
+</div>
+
+
+
+<hr>
+
+
+
+<p>
+
+<strong>Quantity:</strong>
+
+{{ order.quantity }}
+
+</p>
+
+
+
+<p>
+
+<strong>Total Price:</strong>
+
+<span class="text-success fw-bold">
+
+Ksh {{ order.total_price }}
+
+</span>
+
+</p>
+
+
+
+<p>
+
+<strong>Order Date:</strong>
+
+{{ order.created_at|date:"d M Y" }}
+
+</p>
+
+
+
+
+{% if order.status == "Paid" %}
+
+
+<div class="alert alert-success">
+
+Payment completed ✅
+
+</div>
+
+
+{% else %}
+
+
+<a href="{% url 'payment' order.id %}"
+class="btn btn-success w-100">
+
+💳 Pay Now
+
+</a>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+
+{% else %}
+
+
+
+<div class="alert alert-info">
+
+You have not placed any orders yet.
+
+</div>
+
+
+
+<a href="{% url 'home' %}"
+class="btn btn-success">
+
+Start Shopping
+
+</a>
+
+
+
+{% endif %}
+
+
+
+
+{% endblock %}

@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Shopping Cart | Farm Marketplace
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<h1 class="fw-bold mb-4">
+    🛒 Shopping Cart
+</h1>
+
+
+
+
+{% if items %}
+
+
+<div class="card shadow p-4">
+
+
+<div class="table-responsive">
+
+
+<table class="table align-middle">
+
+
+<thead class="table-success">
+
+<tr>
+
+<th>
+Product
+</th>
+
+<th>
+Price
+</th>
+
+<th>
+Quantity
+</th>
+
+<th>
+Subtotal
+</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody>
+
+
+{% for item in items %}
+
+
+<tr>
+
+
+<td>
+
+<div class="d-flex align-items-center">
+
+
+{% if item.product.image %}
+
+<img src="{{ item.product.image.url }}"
+width="70"
+height="70"
+class="rounded me-3"
+style="object-fit:cover;">
+
+{% endif %}
+
+
+<strong>
+{{ item.product.name }}
+</strong>
+
+
+</div>
+
+
+</td>
+
+
+
+<td>
+
+Ksh {{ item.product.price }}
+
+</td>
+
+
+
+<td>
+
+<span class="badge bg-secondary">
+
+{{ item.quantity }}
+
+</span>
+
+</td>
+
+
+
+<td class="fw-bold text-success">
+
+Ksh {{ item.subtotal }}
+
+</td>
+
+
+
+</tr>
+
+
+{% endfor %}
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="card shadow mt-4 p-4">
+
+
+<h4>
+Order Summary
+</h4>
+
+
+<hr>
+
+
+<h3 class="text-success">
+
+Total:
+
+Ksh
+
+{% for item in items %}
+{{ item.subtotal|add:0 }}
+{% endfor %}
+
+</h3>
+
+
+
+
+<form method="POST"
+action="{% url 'checkout' %}">
+
+
+{% csrf_token %}
+
+
+
+<button type="submit"
+class="btn btn-success btn-lg w-100">
+
+Proceed To Checkout
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+{% else %}
+
+
+
+<div class="alert alert-info">
+
+Your cart is empty.
+
+</div>
+
+
+
+<a href="{% url 'home' %}"
+class="btn btn-success">
+
+Continue Shopping
+
+</a>
+
+
+
+{% endif %}
+
+
+
+{% endblock %}

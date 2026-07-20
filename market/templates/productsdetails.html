@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+{{ product.name }} | Farm Marketplace
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="row">
+
+
+<!-- Product Image -->
+
+<div class="col-md-6">
+
+
+<div class="card shadow p-3">
+
+
+{% if product.image %}
+
+<img src="{{ product.image.url }}"
+class="img-fluid rounded product-image">
+
+{% else %}
+
+<div class="text-center py-5">
+
+<h1>
+🌾
+</h1>
+
+<p>
+No image available
+</p>
+
+</div>
+
+{% endif %}
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- Product Information -->
+
+<div class="col-md-6">
+
+
+<h1 class="fw-bold">
+{{ product.name }}
+</h1>
+
+
+
+<span class="badge bg-success">
+
+{{ product.category }}
+
+</span>
+
+
+
+<h2 class="text-success mt-3">
+
+Ksh {{ product.price }}
+
+</h2>
+
+
+
+
+<p>
+
+<strong>Farmer:</strong>
+
+{{ product.farmer.user.username }}
+
+</p>
+
+
+
+<p>
+
+<strong>Location:</strong>
+
+{{ product.county }}
+
+</p>
+
+
+
+<p>
+
+<strong>Quantity Available:</strong>
+
+{{ product.quantity }}
+{{ product.unit }}
+
+</p>
+
+
+
+
+<p>
+
+{{ product.description }}
+
+</p>
+
+
+
+
+{% if user.is_authenticated %}
+
+
+<div class="card p-3 shadow-sm mt-4">
+
+
+<h4>
+🛒 Add To Cart
+</h4>
+
+
+
+<form method="POST"
+action="{% url 'add_to_cart' product.id %}">
+
+
+{% csrf_token %}
+
+
+
+<label class="form-label">
+
+Quantity
+
+</label>
+
+
+
+<input 
+type="number"
+name="quantity"
+value="1"
+min="1"
+class="form-control mb-3">
+
+
+
+<button class="btn btn-success w-100">
+
+Add To Cart
+
+</button>
+
+
+</form>
+
+
+
+</div>
+
+
+
+
+<a href="{% url 'add_review' product.id %}"
+class="btn btn-outline-primary mt-3">
+
+⭐ Add Review
+
+</a>
+
+
+
+{% else %}
+
+
+<div class="alert alert-warning">
+
+Please login to purchase or review this product.
+
+</div>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<hr class="my-5">
+
+
+
+
+
+<!-- Reviews -->
+
+
+<h2>
+Customer Reviews ⭐
+</h2>
+
+
+
+
+{% if reviews %}
+
+
+{% for review in reviews %}
+
+
+<div class="card p-3 mb-3">
+
+
+<h5>
+
+{{ review.buyer.user.username }}
+
+</h5>
+
+
+
+<p class="text-warning">
+
+Rating:
+{{ review.rating }}/5 ⭐
+
+</p>
+
+
+
+<p>
+
+{{ review.comment }}
+
+</p>
+
+
+
+<small class="text-muted">
+
+{{ review.created_at }}
+
+</small>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+{% else %}
+
+
+
+<div class="alert alert-info">
+
+No reviews yet. Be the first to review!
+
+</div>
+
+
+
+{% endif %}
+
+
+
+
+<a href="{% url 'home' %}"
+class="btn btn-outline-success mt-3">
+
+← Back To Products
+
+</a>
+
+
+
+{% endblock %}

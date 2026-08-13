@@ -22,6 +22,10 @@ from .forms import (
 
 
 
+# =========================
+# REGISTER
+# =========================
+
 def register(request):
 
     if request.method == "POST":
@@ -73,11 +77,17 @@ def register(request):
 
 
 
+
+# =========================
+# HOME
+# =========================
+
 def home(request):
 
     products = PRODUCT.objects.filter(
         available=True
-    )
+    ).order_by("-created_at")
+
 
     return render(
         request,
@@ -87,6 +97,14 @@ def home(request):
         }
     )
 
+
+
+
+
+# =========================
+# FARMER DASHBOARD
+# =========================
+
 @login_required
 def farmer_dashboard(request):
 
@@ -95,18 +113,34 @@ def farmer_dashboard(request):
         user=request.user
     )
 
+
     products = PRODUCT.objects.filter(
         farmer=farmer
     ).order_by("-created_at")
+
+
+    orders = ORDER.objects.filter(
+        product__farmer=farmer
+    )
+
 
     return render(
         request,
         "farmer_dashboard.html",
         {
-            "products": products
+            "products": products,
+            "orders": orders,
+            "order_count": orders.count(),
         }
     )
 
+
+
+
+
+# =========================
+# ADD PRODUCT
+# =========================
 
 @login_required
 def add_product(request):
@@ -131,7 +165,6 @@ def add_product(request):
                 commit=False
             )
 
-
             product.farmer = farmer
 
             product.save()
@@ -139,7 +172,7 @@ def add_product(request):
 
             messages.success(
                 request,
-                "Product added successfully"
+                "Product added successfully!"
             )
 
 
@@ -164,6 +197,12 @@ def add_product(request):
 
 
 
+
+
+# =========================
+# PRODUCT DETAILS
+# =========================
+
 def product_details(request, id):
 
     product = get_object_or_404(
@@ -173,20 +212,21 @@ def product_details(request, id):
 
 
     reviews = REVIEW.objects.filter(
-    product=product
-).order_by("-created_at")
+        product=product
+    ).order_by("-created_at")
 
 
-    return render(
-        request,
-        "product_details.html",
-        {
-            "product": product,
-            "reviews": reviews
-        }
-    )
+    return render(request, "product_details.html", {
+    "product": product
+    
+    })
 
 
+
+
+# =========================
+# DELETE PRODUCT
+# =========================
 
 @login_required
 def delete_product(request, id):
@@ -209,7 +249,7 @@ def delete_product(request, id):
 
     messages.success(
         request,
-        "Product deleted successfully"
+        "Product deleted successfully!"
     )
 
 
@@ -219,6 +259,11 @@ def delete_product(request, id):
 
 
 
+
+
+# =========================
+# ADD TO CART
+# =========================
 
 @login_required
 def add_to_cart(request, id):
@@ -240,10 +285,19 @@ def add_to_cart(request, id):
     )
 
 
-    quantity = int(request.POST.get("quantity", 1))
+    quantity = int(
+        request.POST.get(
+            "quantity",
+            1
+        )
+    )
+
 
     if quantity < 1:
-     quantity = 1
+
+        quantity = 1
+
+
 
     item, created = CARTITEM.objects.get_or_create(
         cart=cart,
@@ -265,7 +319,7 @@ def add_to_cart(request, id):
 
     messages.success(
         request,
-        "Added to cart"
+        "Product added to cart!"
     )
 
 
@@ -274,6 +328,12 @@ def add_to_cart(request, id):
     )
 
 
+
+
+
+# =========================
+# CART
+# =========================
 
 @login_required
 def cart(request):
@@ -295,17 +355,21 @@ def cart(request):
 
 
     return render(
-    request,
-    "cart.html",
-    {
-        "items": items,
-        "cart": cart
-    }
+        request,
+        "cart.html",
+        {
+            "items": items,
+            "cart": cart
+        }
     )
-    
 
 
 
+
+
+# =========================
+# CHECKOUT
+# =========================
 
 @login_required
 def checkout(request):
@@ -315,16 +379,33 @@ def checkout(request):
         user=request.user
     )
 
+
     cart = get_object_or_404(
         CART,
         buyer=buyer
     )
 
+
     items = CARTITEM.objects.filter(
         cart=cart
     )
 
+
+    if not items.exists():
+
+        messages.warning(
+            request,
+            "Your cart is empty!"
+        )
+
+        return redirect(
+            "cart"
+        )
+
+
+
     for item in items:
+
 
         if item.quantity > item.product.quantity:
 
@@ -333,31 +414,62 @@ def checkout(request):
                 f"Not enough stock for {item.product.name}"
             )
 
-            return redirect("cart")
+            return redirect(
+                "cart"
+            )
+
+
 
         ORDER.objects.create(
+
             buyer=buyer,
+
             product=item.product,
+
             quantity=item.quantity,
+
             total_price=item.product.price * item.quantity
+
         )
+
+
 
         item.product.quantity -= item.quantity
 
+
+
         if item.product.quantity == 0:
+
             item.product.available = False
+
+
 
         item.product.save()
 
+
+
     items.delete()
+
+
 
     messages.success(
         request,
         "Order placed successfully!"
     )
 
-    return redirect("orders")
-    
+
+    return redirect(
+        "orders"
+    )
+
+
+
+
+
+# =========================
+# BUYER ORDERS
+# =========================
+
 @login_required
 def orders(request):
 
@@ -369,7 +481,7 @@ def orders(request):
 
     orders = ORDER.objects.filter(
         buyer=buyer
-    )
+    ).order_by("-created_at")
 
 
     return render(
@@ -379,6 +491,14 @@ def orders(request):
             "orders": orders
         }
     )
+
+
+
+
+
+# =========================
+# FARMER ORDERS
+# =========================
 
 @login_required
 def farmer_orders(request):
@@ -391,7 +511,7 @@ def farmer_orders(request):
 
     orders = ORDER.objects.filter(
         product__farmer=farmer
-    )
+    ).order_by("-created_at")
 
 
     return render(
@@ -403,6 +523,12 @@ def farmer_orders(request):
     )
 
 
+
+
+
+# =========================
+# UPDATE ORDER
+# =========================
 
 @login_required
 def update_order(request, id):
@@ -431,7 +557,7 @@ def update_order(request, id):
 
         messages.success(
             request,
-            "Order updated"
+            "Order updated successfully!"
         )
 
 
@@ -439,19 +565,45 @@ def update_order(request, id):
         "farmer_orders"
     )
 
+
+
+
+
+# =========================
+# PAYMENT
+# =========================
+
 @login_required
 def payment(request, id):
 
     buyer = get_object_or_404(
-    BUYERPROFILE,
-    user=request.user
+        BUYERPROFILE,
+        user=request.user
     )
 
+
     order = get_object_or_404(
-    ORDER,
-    id=id,
-    buyer=buyer
+        ORDER,
+        id=id,
+        buyer=buyer
     )
+
+
+    if PAYMENT.objects.filter(
+        order=order
+    ).exists():
+
+        messages.info(
+            request,
+            "Payment already completed."
+        )
+
+        return redirect(
+            "orders"
+        )
+
+
+
     if request.method == "POST":
 
         PAYMENT.objects.create(
@@ -464,24 +616,25 @@ def payment(request, id):
                 "method"
             ),
 
-            status="Paid",
-
             transaction_id=request.POST.get(
                 "transaction_id"
-            )
+            ),
+
+            status="Paid"
 
         )
 
 
         messages.success(
             request,
-            "Payment successful"
+            "Payment successful!"
         )
 
 
         return redirect(
             "orders"
         )
+
 
 
     return render(
@@ -492,6 +645,13 @@ def payment(request, id):
         }
     )
 
+
+
+
+
+# =========================
+# REVIEW
+# =========================
 
 @login_required
 def add_review(request, id):
@@ -508,6 +668,7 @@ def add_review(request, id):
     )
 
 
+
     if request.method == "POST":
 
         form = ReviewForm(
@@ -521,6 +682,7 @@ def add_review(request, id):
                 commit=False
             )
 
+
             review.product = product
 
             review.buyer = buyer
@@ -528,9 +690,10 @@ def add_review(request, id):
             review.save()
 
 
+
             messages.success(
                 request,
-                "Review added"
+                "Review added!"
             )
 
 
@@ -538,6 +701,7 @@ def add_review(request, id):
                 "product_details",
                 id=id
             )
+
 
 
     else:

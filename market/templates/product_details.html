@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ product.name }} | Farm Marketplace
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="row g-5">
+
+
+<!-- PRODUCT IMAGE -->
+
+<div class="col-lg-6">
+
+<div class="card p-3 shadow">
+
+
+{% if product.image %}
+
+<img src="{{ product.image.url }}"
+class="img-fluid rounded"
+style="height:450px; object-fit:cover;">
+
+
+{% else %}
+
+<div class="d-flex justify-content-center align-items-center bg-light"
+style="height:450px;">
+
+<span style="font-size:100px;">
+🌾
+</span>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+</div>
+
+
+
+<!-- PRODUCT DETAILS -->
+
+<div class="col-lg-6">
+
+
+<span class="badge bg-success mb-3">
+
+{{ product.category }}
+
+</span>
+
+
+
+<h1 class="fw-bold">
+
+{{ product.name }}
+
+</h1>
+
+
+
+<h2 class="text-success fw-bold mt-3">
+
+Ksh {{ product.price }}
+
+</h2>
+
+
+
+<div class="card shadow-sm p-4 mt-4">
+
+
+<h5>
+🌱 Product Information
+</h5>
+
+
+<hr>
+
+
+<p>
+
+<i class="bi bi-person"></i>
+
+<strong> Farmer:</strong>
+
+{{ product.farmer.user.username }}
+
+</p>
+
+
+
+<p>
+
+<i class="bi bi-geo-alt"></i>
+
+<strong> Location:</strong>
+
+{{ product.county }}
+
+</p>
+
+
+
+<p>
+
+<i class="bi bi-box"></i>
+
+<strong> Available:</strong>
+
+{{ product.quantity }}
+
+{{ product.unit }}
+
+</p>
+
+
+<p class="text-muted">
+
+{{ product.description }}
+
+</p>
+
+
+</div>
+
+
+
+
+{% if user.is_authenticated %}
+
+
+<div class="card shadow mt-4 p-4">
+
+
+<h4>
+
+🛒 Add To Cart
+
+</h4>
+
+
+<form method="POST"
+action="{% url 'add_to_cart' product.id %}">
+
+
+{% csrf_token %}
+
+
+<label class="form-label">
+
+Quantity
+
+</label>
+
+
+<input type="number"
+name="quantity"
+value="1"
+min="1"
+class="form-control mb-3">
+
+
+<button class="btn btn-success btn-lg w-100">
+
+<i class="bi bi-cart-plus"></i>
+
+Add To Cart
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+<a href="{% url 'add_review' product.id %}"
+
+class="btn btn-outline-primary mt-3">
+
+⭐ Add Review
+
+</a>
+
+
+
+{% else %}
+
+
+<div class="alert alert-warning mt-4">
+
+Please login to purchase or review this product.
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+</div>
+
+
+
+
+<hr class="my-5">
+
+
+
+<!-- REVIEWS -->
+
+<div>
+
+
+<h2 class="fw-bold mb-4">
+
+Customer Reviews ⭐
+
+</h2>
+
+
+
+{% if reviews %}
+
+
+
+{% for review in reviews %}
+
+
+<div class="card shadow-sm p-4 mb-3">
+
+
+<div class="d-flex justify-content-between">
+
+
+<h5>
+
+{{ review.buyer.user.username }}
+
+</h5>
+
+
+<small class="text-muted">
+
+{{ review.created_at }}
+
+</small>
+
+
+</div>
+
+
+
+<p class="text-warning mb-2">
+
+{% if review.rating == 5 %}
+⭐⭐⭐⭐⭐
+{% elif review.rating == 4 %}
+⭐⭐⭐⭐
+{% elif review.rating == 3 %}
+⭐⭐⭐
+{% elif review.rating == 2 %}
+⭐⭐
+{% else %}
+⭐
+{% endif %}
+
+</p>
+
+
+
+<p>
+
+{{ review.comment }}
+
+</p>
+
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+{% else %}
+
+
+<div class="alert alert-info">
+
+No reviews yet. Be the first to review!
+
+</div>
+
+
+{% endif %}
+
+
+
+<a href="{% url 'home' %}"
+
+class="btn btn-outline-success">
+
+← Back To Products
+
+</a>
+
+
+</div>
+
+
+
+{% endblock %}

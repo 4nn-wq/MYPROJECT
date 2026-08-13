@@ -1,105 +1,108 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.db import models
-from django.contrib.auth.models import User
 from django.utils import timezone
-# Create your models here.
+
+
+
 COUNTY_CHOICES = [
-    ("Baringo", "Baringo"),
-    ("Bomet", "Bomet"),
-    ("Bungoma", "Bungoma"),
-    ("Busia", "Busia"),
-    ("Elgeyo-Marakwet", "Elgeyo-Marakwet"),
-    ("Embu", "Embu"),
-    ("Garissa", "Garissa"),
-    ("Homa Bay", "Homa Bay"),
-    ("Isiolo", "Isiolo"),
-    ("Kajiado", "Kajiado"),
-    ("Kakamega", "Kakamega"),
-    ("Kericho", "Kericho"),
-    ("Kiambu", "Kiambu"),
-    ("Kilifi", "Kilifi"),
-    ("Kirinyaga", "Kirinyaga"),
-    ("Kisii", "Kisii"),
-    ("Kisumu", "Kisumu"),
-    ("Kitui", "Kitui"),
-    ("Kwale", "Kwale"),
-    ("Laikipia", "Laikipia"),
-    ("Lamu", "Lamu"),
-    ("Machakos", "Machakos"),
-    ("Makueni", "Makueni"),
-    ("Mandera", "Mandera"),
-    ("Marsabit", "Marsabit"),
-    ("Meru", "Meru"),
-    ("Migori", "Migori"),
-    ("Mombasa", "Mombasa"),
-    ("Murang'a", "Murang'a"),
-    ("Nairobi", "Nairobi"),
-    ("Nakuru", "Nakuru"),
-    ("Nandi", "Nandi"),
-    ("Narok", "Narok"),
-    ("Nyamira", "Nyamira"),
-    ("Nyandarua", "Nyandarua"),
-    ("Nyeri", "Nyeri"),
-    ("Samburu", "Samburu"),
-    ("Siaya", "Siaya"),
-    ("Taita-Taveta", "Taita-Taveta"),
-    ("Tana River", "Tana River"),
-    ("Tharaka-Nithi", "Tharaka-Nithi"),
-    ("Trans Nzoia", "Trans Nzoia"),
-    ("Turkana", "Turkana"),
-    ("Uasin Gishu", "Uasin Gishu"),
-    ("Vihiga", "Vihiga"),
-    ("Wajir", "Wajir"),
-    ("West Pokot", "West Pokot"),
+    ("Baringo","Baringo"),
+    ("Bomet","Bomet"),
+    ("Bungoma","Bungoma"),
+    ("Busia","Busia"),
+    ("Elgeyo-Marakwet","Elgeyo-Marakwet"),
+    ("Embu","Embu"),
+    ("Garissa","Garissa"),
+    ("Homa Bay","Homa Bay"),
+    ("Isiolo","Isiolo"),
+    ("Kajiado","Kajiado"),
+    ("Kakamega","Kakamega"),
+    ("Kericho","Kericho"),
+    ("Kiambu","Kiambu"),
+    ("Kilifi","Kilifi"),
+    ("Kirinyaga","Kirinyaga"),
+    ("Kisii","Kisii"),
+    ("Kisumu","Kisumu"),
+    ("Kitui","Kitui"),
+    ("Kwale","Kwale"),
+    ("Laikipia","Laikipia"),
+    ("Lamu","Lamu"),
+    ("Machakos","Machakos"),
+    ("Makueni","Makueni"),
+    ("Mandera","Mandera"),
+    ("Marsabit","Marsabit"),
+    ("Meru","Meru"),
+    ("Migori","Migori"),
+    ("Mombasa","Mombasa"),
+    ("Murang'a","Murang'a"),
+    ("Nairobi","Nairobi"),
+    ("Nakuru","Nakuru"),
+    ("Nandi","Nandi"),
+    ("Narok","Narok"),
+    ("Nyamira","Nyamira"),
+    ("Nyandarua","Nyandarua"),
+    ("Nyeri","Nyeri"),
+    ("Samburu","Samburu"),
+    ("Siaya","Siaya"),
+    ("Taita-Taveta","Taita-Taveta"),
+    ("Tana River","Tana River"),
+    ("Tharaka-Nithi","Tharaka-Nithi"),
+    ("Trans Nzoia","Trans Nzoia"),
+    ("Turkana","Turkana"),
+    ("Uasin Gishu","Uasin Gishu"),
+    ("Vihiga","Vihiga"),
+    ("Wajir","Wajir"),
+    ("West Pokot","West Pokot"),
 ]
 
-DELIVERY_CHOICES=[
-    ("Pickup", " FarmerPickup"),
-    ("Farmer Delivery", "FarmerDelivers")
-] 
 
-CATEGORY_CHOICES=[
-    ("Maize", "Maize"),
-    ("Beans", "Beans"),
-    ("Rice", "Rice"),
-    ("Wheat", "Wheat"),
-    ("Potatoes", "Potatoes"),
-    ("Tomatoes", "Tomatoes"),
-    ("Onions", "Onions"),
-    ("Cabbages", "Cabbages"),
-    ("Kale (Sukuma Wiki)", "Kale (Sukuma Wiki)"),
-    ("Avocado", "Avocado"),
-    ("Bananas", "Bananas"),
-    ("Mangoes", "Mangoes"),
-    ("Milk", "Milk"),
-    ("Eggs", "Eggs"),
-    ("Chicken", "Chicken"),
-    ("Beef", "Beef"),
-    ("Goat Meat", "Goat Meat"),
-    ("Fish", "Fish"),
-    ("Honey", "Honey"),
+CATEGORY_CHOICES = [
+    ("Maize","Maize"),
+    ("Beans","Beans"),
+    ("Rice","Rice"),
+    ("Wheat","Wheat"),
+    ("Potatoes","Potatoes"),
+    ("Tomatoes","Tomatoes"),
+    ("Onions","Onions"),
+    ("Cabbages","Cabbages"),
+    ("Kale (Sukuma Wiki)","Kale (Sukuma Wiki)"),
+    ("Avocado","Avocado"),
+    ("Bananas","Bananas"),
+    ("Mangoes","Mangoes"),
+    ("Milk","Milk"),
+    ("Eggs","Eggs"),
+    ("Chicken","Chicken"),
+    ("Beef","Beef"),
+    ("Goat Meat","Goat Meat"),
+    ("Fish","Fish"),
+    ("Honey","Honey"),
 ]
 
-UNIT_CHOICES=[
-    ("Kg", "Kilogram (Kg)"),
-    ("Gram", "Gram"),
-    ("Ton", "Ton"),
-    ("Bag", "Bag"),
-    ("Sack", "Sack"),
-    ("Crate", "Crate"),
-    ("Basket", "Basket"),
-    ("Bunch", "Bunch"),
-    ("Piece", "Piece"),
-    ("Dozen", "Dozen"),
-    ("Tray", "Tray"),
-    ("Litre", "Litre"),
-    ("Millilitre", "Millilitre"),
-    ("Packet", "Packet"),
-    ("Bundle", "Bundle"),
 
+UNIT_CHOICES = [
+    ("Kg","Kilogram (Kg)"),
+    ("Gram","Gram"),
+    ("Ton","Ton"),
+    ("Bag","Bag"),
+    ("Sack","Sack"),
+    ("Crate","Crate"),
+    ("Basket","Basket"),
+    ("Bunch","Bunch"),
+    ("Piece","Piece"),
+    ("Dozen","Dozen"),
+    ("Tray","Tray"),
+    ("Litre","Litre"),
+    ("Packet","Packet"),
+    ("Bundle","Bundle"),
 ]
+
+
+DELIVERY_CHOICES = [
+    ("Pickup","Farmer Pickup"),
+    ("Farmer Delivery","Farmer Delivers"),
+]
+
+
 
 class FARMERPROFILE(models.Model):
 
@@ -149,101 +152,6 @@ class BUYERPROFILE(models.Model):
 
 class PRODUCT(models.Model):
 
-    COUNTY_CHOICES = [
-        ("Baringo", "Baringo"),
-        ("Bomet", "Bomet"),
-        ("Bungoma", "Bungoma"),
-        ("Busia", "Busia"),
-        ("Elgeyo-Marakwet", "Elgeyo-Marakwet"),
-        ("Embu", "Embu"),
-        ("Garissa", "Garissa"),
-        ("Homa Bay", "Homa Bay"),
-        ("Isiolo", "Isiolo"),
-        ("Kajiado", "Kajiado"),
-        ("Kakamega", "Kakamega"),
-        ("Kericho", "Kericho"),
-        ("Kiambu", "Kiambu"),
-        ("Kilifi", "Kilifi"),
-        ("Kirinyaga", "Kirinyaga"),
-        ("Kisii", "Kisii"),
-        ("Kisumu", "Kisumu"),
-        ("Kitui", "Kitui"),
-        ("Kwale", "Kwale"),
-        ("Laikipia", "Laikipia"),
-        ("Lamu", "Lamu"),
-        ("Machakos", "Machakos"),
-        ("Makueni", "Makueni"),
-        ("Mandera", "Mandera"),
-        ("Marsabit", "Marsabit"),
-        ("Meru", "Meru"),
-        ("Migori", "Migori"),
-        ("Mombasa", "Mombasa"),
-        ("Murang'a", "Murang'a"),
-        ("Nairobi", "Nairobi"),
-        ("Nakuru", "Nakuru"),
-        ("Nandi", "Nandi"),
-        ("Narok", "Narok"),
-        ("Nyamira", "Nyamira"),
-        ("Nyandarua", "Nyandarua"),
-        ("Nyeri", "Nyeri"),
-        ("Samburu", "Samburu"),
-        ("Siaya", "Siaya"),
-        ("Taita-Taveta", "Taita-Taveta"),
-        ("Tana River", "Tana River"),
-        ("Tharaka-Nithi", "Tharaka-Nithi"),
-        ("Trans Nzoia", "Trans Nzoia"),
-        ("Turkana", "Turkana"),
-        ("Uasin Gishu", "Uasin Gishu"),
-        ("Vihiga", "Vihiga"),
-        ("Wajir", "Wajir"),
-        ("West Pokot", "West Pokot"),
-    ]
-
-    DELIVERY_CHOICES = [
-        ("Pickup", "Farmer Pickup"),
-        ("Farmer Delivery", "Farmer Delivers"),
-    ]
-
-    CATEGORY_CHOICES = [
-        ("Maize", "Maize"),
-        ("Beans", "Beans"),
-        ("Rice", "Rice"),
-        ("Wheat", "Wheat"),
-        ("Potatoes", "Potatoes"),
-        ("Tomatoes", "Tomatoes"),
-        ("Onions", "Onions"),
-        ("Cabbages", "Cabbages"),
-        ("Kale (Sukuma Wiki)", "Kale (Sukuma Wiki)"),
-        ("Avocado", "Avocado"),
-        ("Bananas", "Bananas"),
-        ("Mangoes", "Mangoes"),
-        ("Milk", "Milk"),
-        ("Eggs", "Eggs"),
-        ("Chicken", "Chicken"),
-        ("Beef", "Beef"),
-        ("Goat Meat", "Goat Meat"),
-        ("Fish", "Fish"),
-        ("Honey", "Honey"),
-    ]
-
-    UNIT_CHOICES = [
-        ("Kg", "Kilogram (Kg)"),
-        ("Gram", "Gram"),
-        ("Ton", "Ton"),
-        ("Bag", "Bag"),
-        ("Sack", "Sack"),
-        ("Crate", "Crate"),
-        ("Basket", "Basket"),
-        ("Bunch", "Bunch"),
-        ("Piece", "Piece"),
-        ("Dozen", "Dozen"),
-        ("Tray", "Tray"),
-        ("Litre", "Litre"),
-        ("Millilitre", "Millilitre"),
-        ("Packet", "Packet"),
-        ("Bundle", "Bundle"),
-    ]
-
     farmer = models.ForeignKey(
         FARMERPROFILE,
         on_delete=models.CASCADE
@@ -254,7 +162,7 @@ class PRODUCT(models.Model):
     category = models.CharField(
         max_length=50,
         choices=CATEGORY_CHOICES,
-        default="maize"
+        default="Maize"
     )
 
     quantity = models.PositiveIntegerField(default=1)
@@ -262,7 +170,7 @@ class PRODUCT(models.Model):
     unit = models.CharField(
         max_length=50,
         choices=UNIT_CHOICES,
-        default="kg"
+        default="Kg"
     )
 
     price = models.DecimalField(
@@ -277,9 +185,9 @@ class PRODUCT(models.Model):
     )
 
     delivery_option = models.CharField(
-        max_length=20,
+        max_length=30,
         choices=DELIVERY_CHOICES,
-        default="pickup"
+        default="Pickup"
     )
 
     description = models.TextField()
@@ -294,10 +202,20 @@ class PRODUCT(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["category"]),
+            models.Index(fields=["county"]),
+            models.Index(fields=["available"]),
+        ]
+
+    def save(self, *args, **kwargs):
+        self.available = self.quantity > 0
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.name
-
-
 
 
 class CART(models.Model):
@@ -312,14 +230,20 @@ class CART(models.Model):
     )
 
 
-    def __str__(self):
-        return self.buyer.user.username
     @property
     def total(self):
-      return sum(
-        item.subtotal
-        for item in self.cartitem_set.all()
-    )
+
+        return sum(
+            item.subtotal
+            for item in self.cartitem_set.all()
+        )
+
+
+
+    def __str__(self):
+        return self.buyer.user.username
+
+
 
 
 
@@ -347,27 +271,18 @@ class CARTITEM(models.Model):
 
 
 
-    def __str__(self):
-        return self.product.name
-
 
 
 
 class ORDER(models.Model):
 
-    STATUS = (
-
+    STATUS = [
         ("Pending","Pending"),
-
         ("Processing","Processing"),
-
         ("Shipped","Shipped"),
-
         ("Delivered","Delivered"),
-
         ("Paid","Paid"),
-
-    )
+    ]
 
 
     buyer = models.ForeignKey(
@@ -375,21 +290,17 @@ class ORDER(models.Model):
         on_delete=models.CASCADE
     )
 
-
     product = models.ForeignKey(
         PRODUCT,
         on_delete=models.CASCADE
     )
 
-
     quantity = models.PositiveIntegerField()
-
 
     total_price = models.DecimalField(
         max_digits=10,
         decimal_places=2
     )
-
 
     status = models.CharField(
         max_length=20,
@@ -397,15 +308,15 @@ class ORDER(models.Model):
         default="Pending"
     )
 
-
     created_at = models.DateTimeField(
         default=timezone.now
     )
 
 
-
     def __str__(self):
         return f"Order {self.id}"
+
+
 
 
 
@@ -418,37 +329,33 @@ class PAYMENT(models.Model):
         on_delete=models.CASCADE
     )
 
-
     amount = models.DecimalField(
         max_digits=10,
         decimal_places=2
     )
 
-
     method = models.CharField(
         max_length=50
     )
 
-
     transaction_id = models.CharField(
         max_length=100
     )
-
 
     status = models.CharField(
         max_length=20,
         default="Pending"
     )
 
-
     paid_at = models.DateTimeField(
         auto_now_add=True
     )
 
 
-
     def __str__(self):
         return self.transaction_id
+
+
 
 
 
@@ -461,28 +368,25 @@ class REVIEW(models.Model):
         on_delete=models.CASCADE
     )
 
-
     buyer = models.ForeignKey(
         BUYERPROFILE,
         on_delete=models.CASCADE
     )
 
-
     rating = models.PositiveIntegerField(
-        default=5
+        default=5,
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(5)
+        ]
     )
 
-
     comment = models.TextField()
-
-
 
     created_at = models.DateTimeField(
         auto_now_add=True
     )
 
 
-
     def __str__(self):
         return self.product.name
-
